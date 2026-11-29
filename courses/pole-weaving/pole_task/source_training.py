@@ -618,6 +618,8 @@ def train_source(
                 )
                 replay = make_source_replay(episodes, robot, clip_by_case, device=device)
             rates = recipe.optimizer_rates(update - 1)
+            if stage.actor_updates_enabled:
+                rates["actor"] *= 0.5
             for name, rate in rates.items():
                 for group in getattr(algorithm, f"{name}_optimizer").param_groups:
                     group["lr"] = rate
